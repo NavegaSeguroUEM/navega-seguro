@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Navega Seguro</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="barra-arriba">
+    <div class="barra-interior">
+      <div class="marca-grupo">
+        <div class="logo-marca">
+          <img src="img/universidad_eu.png" alt="Logo Universidad" class="logo-uni" onerror="this.style.display='none'" />
+          <span class="nombre-web">Navega Seguro</span>
+        </div>
+        <nav class="pestanas" aria-label="Navegación">
+          <button type="button" class="pestana activa" data-vista="inicio">Inicio</button>
+          <button type="button" class="pestana" data-vista="simulador">Simulador</button>
+          <button type="button" class="pestana" data-vista="como-funciona">Cómo funciona</button>
+          <button type="button" class="pestana" data-vista="quienes-somos">Quiénes somos</button>
+        </nav>
+      </div>
+      <span class="etiqueta-sesion">Modo anónimo</span>
+    </div>
+  </header>
+
+  <main class="contenedor">
+    <section class="marco">
+      <div class="cabecera-panel">
+        <div>
+          <h1 id="titulo-panel">Datos iniciales</h1>
+          <p id="subtitulo-panel">Cuestionario interactivo sobre seguridad en internet y redes</p>
+        </div>
+        <span id="estado-actual">Sin empezar</span>
+      </div>
+
+      <div class="dos-columnas">
+        <div>
+          <!-- Inicio -->
+          <div id="vista-inicio" class="bloque">
+            <h2 class="titulo-bloque">Tu código</h2>
+            <p class="texto-suave">
+              Es anónimo. No pongas tu nombre real, inventa un código corto para identificar la sesión.
+            </p>
+
+            <form id="form-codigo">
+              <div class="campo">
+                <label class="etiqueta-campo" for="input-codigo">Código secreto</label>
+                <p class="texto-suave">Por ejemplo, las 2 primeras letras de tu nombre y el día de tu cumple (MA12).</p>
+                <input id="input-codigo" name="codigo" type="text" maxlength="12" placeholder="MA12" required />
+              </div>
+
+              <div class="campo">
+                <span class="etiqueta-campo">¿Cómo tienes tu cuenta de Instagram o TikTok?</span>
+                <div class="rejilla-opciones">
+                  <label class="opcion-radio">
+                    <input type="radio" name="redes" value="Pública" required />
+                    <span>Pública</span>
+                  </label>
+                  <label class="opcion-radio">
+                    <input type="radio" name="redes" value="Privada" />
+                    <span>Privada</span>
+                  </label>
+                  <label class="opcion-radio">
+                    <input type="radio" name="redes" value="No tengo" />
+                    <span>No tengo</span>
+                  </label>
+                </div>
+              </div>
+
+              <button type="submit" class="boton ancho-total">Entrar</button>
+            </form>
+          </div>
+
+         
+          <div id="vista-simulador" class="bloque oculto">
+            <div class="barra-progreso" aria-hidden="true">
+              <div class="barra-progreso-relleno" id="barra-progreso-relleno"></div>
+            </div>
+            <h2 class="titulo-bloque" id="titulo-pregunta">Pregunta</h2>
+            <div id="zona-pregunta" class="caja-oscura"></div>
+          </div>
+
+          
+          <div id="vista-como-funciona" class="bloque oculto">
+            <h2 class="titulo-bloque">Cómo funciona</h2>
+            <p class="texto-suave" style="margin-bottom: 12px;">
+              Son 10 situaciones de chats, mensajes, redes y vídeos. Elige qué harías en cada una, usa la pista si dudas y mira el resultado por tema al acabar.
+            </p>
+            <div class="caja-oscura">
+              <div class="fila-dato">
+                <span>Bloques</span>
+                <span class="mono">Ciberacoso · Grooming · Estafas · Privacidad · IA</span>
+              </div>
+              <div class="fila-dato">
+                <span>Privacidad</span>
+                <span class="mono">Sin datos personales</span>
+              </div>
+            </div>
+          </div>
+
+          
+          <div id="vista-quienes-somos" class="bloque oculto">
+            <h2 class="titulo-bloque">Quiénes somos</h2>
+            <p class="texto-suave" style="margin-bottom: 12px;">
+              Estudiamos Ingeniería Informática y nos hemos repartido los bloques de Navega Seguro para preparar la charla.
+            </p>
+
+            <div class="lista-equipo">
+              <div class="tarjeta-equipo">
+                <div class="nombre-integrante">Jiong</div>
+                <div class="detalle-integrante">Ciberacoso · Ejemplos, cómo salir de la situación y consecuencias</div>
+              </div>
+
+              <div class="tarjeta-equipo">
+                <div class="nombre-integrante">Aris</div>
+                <div class="detalle-integrante">Grooming · Señales de alerta, contacto con desconocidos y pedir ayuda</div>
+              </div>
+
+              <div class="tarjeta-equipo">
+                <div class="nombre-integrante">Paula</div>
+                <div class="detalle-integrante">Estafas y phishing · Engaños en juegos, enlaces falsos y cómo evitarlos</div>
+              </div>
+
+              <div class="tarjeta-equipo">
+                <div class="nombre-integrante">Jennifer</div>
+                <div class="detalle-integrante">Privacidad y huella digital · Datos personales, ubicación y qué queda en internet</div>
+              </div>
+
+              <div class="tarjeta-equipo">
+                <div class="nombre-integrante">Álvaro</div>
+                <div class="detalle-integrante">IA y desinformación · Contenido falso, bulos y no fiarse a ciegas</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        
+        <aside class="bloque">
+          <div class="estado-ok">● Listo</div>
+          <h2 class="titulo-bloque">Resumen</h2>
+          <div class="caja-oscura">
+            <div class="fila-dato">
+              <span>Código</span>
+              <span class="mono" id="res-codigo">-</span>
+            </div>
+            <div class="fila-dato">
+              <span>Redes</span>
+              <span class="mono" id="res-redes">-</span>
+            </div>
+            <div class="fila-dato">
+              <span>Progreso</span>
+              <span class="mono" id="res-progreso">0/10</span>
+            </div>
+            <div class="fila-dato">
+              <span>Puntos</span>
+              <span class="mono" id="res-puntos">0</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/preguntas.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
