@@ -1,5 +1,4 @@
 const CLAVE_STORAGE = "navega_seguro_partida";
-const URL_ENCUESTA_FORMS = "https://forms.gle/tu-enlace-aqui";
 
 const partida = {
   codigo: "",
@@ -237,15 +236,6 @@ function mostrarFinal() {
     </div>
     <div class="acciones-finales">
       <button type="button" class="boton" id="btn-repetir">Repetir</button>
-      <a
-        href="${URL_ENCUESTA_FORMS}"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="btn-secundario"
-        style="text-decoration: none; display: inline-flex; align-items: center;"
-      >
-        Valorar exposición 
-      </a>
     </div>
   `;
 
