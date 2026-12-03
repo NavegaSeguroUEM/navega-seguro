@@ -1,4 +1,6 @@
 const CLAVE_STORAGE = "navega_seguro_partida";
+const CLAVE_HISTORIAL = "navega_seguro_historial_enviados";
+const URL_SHEETS = "https://script.google.com/macros/s/AKfycbxfq7M1umDVZKidPc-R2QAGUYno5lzzjOvLu4onum5q3lmcxlqelfYkLNj6r6cIy3db/exec";
 
 const partida = {
   codigo: "",
@@ -52,7 +54,7 @@ function guardarEnLocal() {
     };
     localStorage.setItem(CLAVE_STORAGE, JSON.stringify(datosGuardar));
   } catch (e) {
-    
+    // Sin espacio o bloqueo de almacenamiento
   }
 }
 
@@ -74,6 +76,33 @@ function cargarDeLocal() {
   } catch (e) {
     return false;
   }
+}
+
+function formatearBloques(aciertosPorBloque) {
+  return Object.entries(aciertosPorBloque)
+    .map(([nombre, info]) => `${nombre}: ${info.ok}/${info.total}`)
+    .join(" | ");
+}
+
+function enviarResultadoASheets(payload) {
+  try {
+    const historial = JSON.parse(localStorage.getItem(CLAVE_HISTORIAL) || "[]");
+    historial.push(payload);
+    localStorage.setItem(CLAVE_HISTORIAL, JSON.stringify(historial));
+  } catch (e) {
+    // Ignorar fallo de storage
+  }
+
+  if (!URL_SHEETS || URL_SHEETS.includes("PEGA_AQUI")) return Promise.resolve(false);
+
+  return fetch(URL_SHEETS, {
+    method: "POST",
+    mode: "no-cors",
+    headers: { "Content-Type": "text/plain;charset=utf-8" },
+    body: JSON.stringify(payload)
+  })
+    .then(() => true)
+    .catch(() => false);
 }
 
 function mostrarVista(nombre) {
@@ -217,6 +246,18 @@ function mostrarFinal() {
   tituloPregunta.textContent = "Resultado final";
   estadoActual.textContent = `${partida.codigo} · Terminado`;
   guardarEnLocal();
+
+  const resumenBloques = formatearBloques(partida.aciertosPorBloque);
+  const payload = {
+    fecha: new Date().toLocaleString("es-ES"),
+    codigo: partida.codigo,
+    redes: partida.redes,
+    puntos: partida.puntos,
+    total: PREGUNTAS.length,
+    bloques: resumenBloques
+  };
+
+  enviarResultadoASheets(payload);
 
   const filasBloques = Object.entries(partida.aciertosPorBloque)
     .map(([nombre, info]) => `
