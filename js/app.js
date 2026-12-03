@@ -1,9 +1,10 @@
 const CLAVE_STORAGE = "navega_seguro_partida";
 const CLAVE_HISTORIAL = "navega_seguro_historial_enviados";
-const URL_SHEETS = "https://script.google.com/macros/s/AKfycbxfq7M1umDVZKidPc-R2QAGUYno5lzzjOvLu4onum5q3lmcxlqelfYkLNj6r6cIy3db/exec";
+const URL_SHEETS = "https://script.google.com/macros/s/AKfycbxsspYoWhLyieLADuXxXaXc2Djag75e_GRPxgW7CTPyYlaZhuT5MPFj6xy4KXyeRe2T-w/exec";
 
 const partida = {
   codigo: "",
+  momento: "",
   redes: "",
   indice: 0,
   puntos: 0,
@@ -28,6 +29,7 @@ const estadoActual = document.getElementById("estado-actual");
 const barraProgresoRelleno = document.getElementById("barra-progreso-relleno");
 
 const resCodigo = document.getElementById("res-codigo");
+const resMomento = document.getElementById("res-momento");
 const resRedes = document.getElementById("res-redes");
 const resProgreso = document.getElementById("res-progreso");
 const resPuntos = document.getElementById("res-puntos");
@@ -47,6 +49,7 @@ function guardarEnLocal() {
   try {
     const datosGuardar = {
       codigo: partida.codigo,
+      momento: partida.momento,
       redes: partida.redes,
       indice: partida.indice,
       puntos: partida.puntos,
@@ -54,7 +57,7 @@ function guardarEnLocal() {
     };
     localStorage.setItem(CLAVE_STORAGE, JSON.stringify(datosGuardar));
   } catch (e) {
-    // Sin espacio o bloqueo de almacenamiento
+    // Ignorar fallo de storage
   }
 }
 
@@ -66,6 +69,7 @@ function cargarDeLocal() {
     if (!datos || !datos.codigo) return false;
 
     partida.codigo = datos.codigo;
+    partida.momento = datos.momento || "-";
     partida.redes = datos.redes || "-";
     partida.indice = Number(datos.indice) || 0;
     partida.puntos = Number(datos.puntos) || 0;
@@ -120,6 +124,7 @@ function refrescarResumen() {
   const porcentaje = Math.round((hechas / PREGUNTAS.length) * 100);
 
   resCodigo.textContent = partida.codigo || "-";
+  resMomento.textContent = partida.momento || "-";
   resRedes.textContent = partida.redes || "-";
   resProgreso.textContent = `${hechas}/${PREGUNTAS.length}`;
   resPuntos.textContent = `${partida.puntos}`;
@@ -251,6 +256,7 @@ function mostrarFinal() {
   const payload = {
     fecha: new Date().toLocaleString("es-ES"),
     codigo: partida.codigo,
+    momento: partida.momento,
     redes: partida.redes,
     puntos: partida.puntos,
     total: PREGUNTAS.length,
@@ -270,7 +276,7 @@ function mostrarFinal() {
 
   zonaPregunta.innerHTML = `
     <p style="font-size: 0.95rem; margin-bottom: 12px;">
-      Has sacado <strong>${partida.puntos} de ${PREGUNTAS.length}</strong> puntos.
+      Has sacado <strong>${partida.puntos} de ${PREGUNTAS.length}</strong> puntos (${partida.momento}).
     </p>
     <div class="lista-resumen-bloques">
       ${filasBloques}
@@ -295,6 +301,7 @@ for (const btn of pestanas) {
 formCodigo.addEventListener("submit", (e) => {
   e.preventDefault();
   partida.codigo = inputCodigo.value.trim().toUpperCase();
+  partida.momento = formCodigo.querySelector('input[name="momento"]:checked')?.value || "Antes de la prueba";
   partida.redes = formCodigo.querySelector('input[name="redes"]:checked')?.value || "No tengo";
   partida.indice = 0;
   partida.puntos = 0;
