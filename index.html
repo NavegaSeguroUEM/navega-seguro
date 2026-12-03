@@ -52,6 +52,20 @@
               </div>
 
               <div class="campo">
+                <span class="etiqueta-campo">¿Cuándo haces la prueba?</span>
+                <div class="rejilla-opciones">
+                  <label class="opcion-radio">
+                    <input type="radio" name="momento" value="Antes de la prueba" required />
+                    <span>Antes de la charla</span>
+                  </label>
+                  <label class="opcion-radio">
+                    <input type="radio" name="momento" value="Después de la exposición" />
+                    <span>Después de la exposición</span>
+                  </label>
+                </div>
+              </div>
+
+              <div class="campo">
                 <span class="etiqueta-campo">¿Cómo tienes tu cuenta de Instagram o TikTok?</span>
                 <div class="rejilla-opciones">
                   <label class="opcion-radio">
@@ -73,7 +87,6 @@
             </form>
           </div>
 
-         
           <div id="vista-simulador" class="bloque oculto">
             <div class="barra-progreso" aria-hidden="true">
               <div class="barra-progreso-relleno" id="barra-progreso-relleno"></div>
@@ -82,7 +95,6 @@
             <div id="zona-pregunta" class="caja-oscura"></div>
           </div>
 
-          
           <div id="vista-como-funciona" class="bloque oculto">
             <h2 class="titulo-bloque">Cómo funciona</h2>
             <p class="texto-suave" style="margin-bottom: 12px;">
@@ -100,7 +112,6 @@
             </div>
           </div>
 
-          
           <div id="vista-quienes-somos" class="bloque oculto">
             <h2 class="titulo-bloque">Quiénes somos</h2>
             <p class="texto-suave" style="margin-bottom: 12px;">
@@ -136,7 +147,6 @@
           </div>
         </div>
 
-        
         <aside class="bloque">
           <div class="estado-ok">● Listo</div>
           <h2 class="titulo-bloque">Resumen</h2>
@@ -144,6 +154,10 @@
             <div class="fila-dato">
               <span>Código</span>
               <span class="mono" id="res-codigo">-</span>
+            </div>
+            <div class="fila-dato">
+              <span>Momento</span>
+              <span class="mono" id="res-momento">-</span>
             </div>
             <div class="fila-dato">
               <span>Redes</span>
